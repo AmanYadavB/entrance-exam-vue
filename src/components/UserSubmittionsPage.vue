@@ -1,27 +1,41 @@
 <template>
-    <div class="">
-        <div class="text-center" v-if="status=='LOADING'">
-            <b-spinner variant="info" label="" ></b-spinner>
+<div class="page">
+    <div class="loading-screen" v-if="status=='LOADING'">
+        <div>
+            <span class="spinner spinner--lg"></span>
+            <span>loading submissions…</span>
         </div>
-        <div v-if="status='LOADED'">
-            <ExaminerNavBar />
-            <div v-if="users.length==0" class="flex jc-cent w-100 al-cent border border-info" style="height: 35em">
-                <div class="mb-5 p-5 background-color w-70 border border-info rounded">
-                    <div class="fw-bold fs-1 text-center" >No Submissions Yet</div>
-                </div>
-            </div>
-            <div v-else>
-                <div v-for="user in users" :key="user._id" class="flex jc-space-between p-3 m-3 background-color border border-info rounded">
-                    <div>{{user.userId.name}}</div>
-                    <div> <a :href="`/usersubmittions/${$router.history.current.params.id}/${user.userId._id}`" class="link-plain text-warning"> View </a> </div>
-                </div>
-            </div>
-        </div>
-        
     </div>
+    <div v-else>
+        <ExaminerNavBar />
+        <div class="container container--narrow">
+            <div class="page-head rise">
+                <h1>Submissions</h1>
+                <p>Candidates who have submitted answers for this exam.</p>
+            </div>
+
+            <div v-if="users.length==0" class="glass empty-state rise">
+                <div class="empty-state__icon">📭</div>
+                <h2>No submissions yet</h2>
+                <p>Answers will appear here as soon as candidates submit.</p>
+                <a class="btn btn--ghost" href="/allassesments">← Back to exams</a>
+            </div>
+
+            <div v-else>
+                <div v-for="(user, idx) in users" :key="user._id"
+                     class="glass card card--hover mb-3 flex justify-between items-center rise" :class="`rise-${Math.min(idx+1,4)}`">
+                    <div class="flex items-center gap-3">
+                        <span class="brand__logo">{{(user.userId.name || '?').charAt(0).toUpperCase()}}</span>
+                        <strong>{{user.userId.name}}</strong>
+                    </div>
+                    <a class="btn btn--primary btn--sm" :href="`/usersubmittions/${$router.history.current.params.id}/${user.userId._id}`">Review →</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
 </template>
 <script>
-//import Vue from 'vue';
 import router from '../router';
 import ExaminerNavBar from './ExaminerNavBar.vue';
 import { getAllUserSubmition } from '@/services/answers';
@@ -39,12 +53,9 @@ export default {
             try {
                 const examId = router.history.current.params.id;
                 const response = await getAllUserSubmition(examId);
-                //this.users = response.data;
                 let flag =1;
                 let users = response.data;
-                //console.log(users.userId);
                 for(let j in users) {
-                    //console.log(users.userId[j])
                     flag = 1;
                     for (let i in this.users) {
                         if(this.users[i].userId._id == users[j].userId._id)
@@ -55,8 +66,6 @@ export default {
                     }
                 }
 
-                console.log(this.users);
-                
                 this.status = "LOADED";
             }
             catch (error) {
@@ -71,6 +80,3 @@ export default {
     components: {ExaminerNavBar}
 }
 </script>
-<style>
-    
-</style>

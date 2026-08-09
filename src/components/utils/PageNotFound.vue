@@ -1,22 +1,12 @@
 <template>
-        <div class="border rounded flex al-center" style="height: 38em;">
-            
-            <div class="flex jc-cent w-100 h-100 al-cent">
-                <div class="m-5 p-5 background-color w-70 h-70 border border-info rounded">
-                    <div class="fw-bold fs-1 text-center" >OOps !! <br>Page Not Found</div>
-                    <div class="text-center fs-5 m-4">
-                        Page returned with status of 404
-                    </div>
-                    <div class="flex jc-cent m-5 p-5">
-                        <div>
-                            <b-button variant="info" class="p-2" href="allassesments">
-                                Go To Home Page
-                            </b-button>
-                        </div>
-                    </div>
-                </div>
-            </div>
+    <div class="auth-wrap">
+        <div class="glass auth-card" style="text-align:center">
+            <div class="mono" style="font-size:4.5rem;font-weight:700;letter-spacing:-0.04em;background:linear-gradient(100deg,var(--accent),var(--accent-2));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent">404</div>
+            <h1 class="auth-title" style="margin-top:4px">Page not found</h1>
+            <p class="auth-sub">The route you followed doesn't exist — or you don't have access to it.</p>
+            <a class="btn btn--primary" href="/">← Back to safety</a>
         </div>
+    </div>
 </template>
 <script>
 
@@ -24,23 +14,3 @@ export default {
     name: 'PageNotFound',
 }
 </script>
-<style>
-    .background-danger{
-        background-color: rgb(255, 212, 212);
-    }
-    .font-large{
-        font-size: xx-large;
-    }
-    .al-cent{
-        align-items: center;
-    }
-    .jc-cent {
-        justify-content: center;
-    }
-    .w-70 {
-        width: 70%;
-    }
-    .h-70 {
-        height: 70%;
-    }
-</style>

@@ -1,75 +1,57 @@
 <template>
-<div class="background-color flex al-cent jc-cent" style="height: 100vh;">
-    <div class="flex-basis-50 m-5">
-        <div class="">
-            <div class="border border-info rounded bg-info text-white flex-basis-70 shadow">
-                <div class="p-3 fs-4 text-center fw-bold">Login To Entrance Exam </div>
+<div class="auth-wrap">
+    <div class="auth-card glass">
+        <div class="auth-brand">
+            <span class="brand__logo">&lt;/&gt;</span>
+            <span class="brand">Entrance Exam</span>
+        </div>
+        <h1 class="auth-title">Welcome back</h1>
+        <p class="auth-sub">Sign in to take assessments or review submissions.</p>
+
+        <div class="field">
+            <label for="login-email">Email</label>
+            <input id="login-email" type="email" class="input" placeholder="you@example.com"
+                :class="{'is-invalid': isEmailValid===false, 'is-valid': isEmailValid===true}"
+                v-model="form.email" @input="onEmailInput" autocomplete="email">
+            <div v-if="isEmailValid!=null && !isEmailValid">
+                <p class="err" v-if="!$v.form.email.required">Email is required</p>
+                <p class="err" v-else-if="!$v.form.email.email">Invalid email</p>
             </div>
         </div>
-        <div class="">
-            <div class="border border-info rounded flex-basis-70 bg-white shadow">
-                <b-container fluid class="m-4">
-                    <b-row class="my-3 mb-2">
-                        <b-row sm="3" class="mb-2">
-                        <label for="input-none" class="fs-6 fw-bold">Username:</label>
-                        </b-row>
-                        <b-col sm="9">
-                        <b-form-input id="input-none" class="input-overflow" :state="isEmailValid" placeholder='Email' v-model="form.email" @input="onEmailInput"></b-form-input>
-                        </b-col>
-                        <div v-if="isEmailValid!=null && !isEmailValid">
-                            <div id="" class="fs-7 ms-1 mt-2 text-danger" v-if="!$v.form.email.required">
-                                Username required
-                            </div>
-                            <div id="" class="fs-7 ms-1 mt-2 text-danger" v-if="!$v.form.email.email">
-                                Invalid username
-                            </div>
-                        </div>
-                    </b-row>
 
-                    <b-row class="my-3">
-                        <b-row sm="3" class="mb-2">
-                        <label for="input-none" class="fs-6 fw-bold ">Password:</label>
-                        </b-row>
-                        <b-col sm="9">
-                        <b-form-input type="password" id="input-none" :state="isPasswordValid" placeholder="Password" class="input-overflow" v-model="form.password" @input="onPasswordInput"></b-form-input>
-                        </b-col>
-                        <div v-if="isPasswordValid!=null && !isPasswordValid">
-                            <div id="" class="fs-7 ms-1 mt-2 text-danger" v-if="!$v.form.password.required">
-                                Password required
-                            </div>
-                            <div id="" class="fs-7 ms-1 mt-2 text-danger" v-else-if="!$v.form.password.minLength">
-                                Password must have at least 8 characters
-                            </div>
-                            <div id="" class="fs-7 ms-1 mt-2 text-danger" v-else-if="!$v.form.password.containsUppercase">
-                                Password must have at least one uppercase letter
-                            </div>
-                            <div id="" class="fs-7 ms-1 mt-2 text-danger" v-else-if="!$v.form.password.containsLowercase">
-                                Password must have at least one lowercase letter
-                            </div>
-                            <div id="" class="fs-7 ms-1 mt-2 text-danger" v-else-if="!$v.form.password.containsNumber">
-                                Password must have at least one number
-                            </div>
-                            <div id="" class="fs-7 ms-1 mt-2 text-danger" v-else-if="!$v.form.password.containsSpecial">
-                                Password must have at least one special character
-                            </div>
-                        </div>
-                    </b-row>
-                    <div class="flex jc-space-between">
-                        <b-button class="bg-warning border-white text-dark ps-3 pe-3 fs-5" href="" @click="loginUser">
-                            <b-spinner small v-if="status=='LOADING'" class="me-1"></b-spinner>
-                            Login</b-button>
-                        <a class=" pe-3 mt-3 me-5 fs-6" href="/register" >Register here</a>
-                    </div>
-                </b-container>
+        <div class="field">
+            <label for="login-password">Password</label>
+            <input id="login-password" type="password" class="input" placeholder="••••••••"
+                :class="{'is-invalid': isPasswordValid===false, 'is-valid': isPasswordValid===true}"
+                v-model="form.password" @input="onPasswordInput" autocomplete="current-password"
+                @keyup.enter="loginUser">
+            <div v-if="isPasswordValid!=null && !isPasswordValid">
+                <p class="err" v-if="!$v.form.password.required">Password is required</p>
+                <p class="err" v-else-if="!$v.form.password.minLength">Password must have at least 8 characters</p>
+                <p class="err" v-else-if="!$v.form.password.containsUppercase">Password must have at least one uppercase letter</p>
+                <p class="err" v-else-if="!$v.form.password.containsLowercase">Password must have at least one lowercase letter</p>
+                <p class="err" v-else-if="!$v.form.password.containsNumber">Password must have at least one number</p>
+                <p class="err" v-else-if="!$v.form.password.containsSpecial">Password must have at least one special character</p>
             </div>
-        </div>    
+        </div>
+
+        <button class="btn btn--primary" style="width:100%" @click="loginUser" :disabled="status=='LOADING'">
+            <span class="spinner spinner--dark" v-if="status=='LOADING'"></span>
+            <span v-else>Sign In</span>
+        </button>
+
+        <p class="auth-alt">New here? <a href="/register">Create an account</a></p>
+
+        <div class="demo-creds">
+            <p>Try a demo account</p>
+            <button class="chip chip--btn" type="button" @click="fillDemo('examinee')" style="color:var(--accent)">▸ Examinee demo</button>
+            <button class="chip chip--btn" type="button" @click="fillDemo('examiner')" style="color:var(--accent-2);border-color:rgba(167,139,250,0.35);background:rgba(167,139,250,0.08)">▸ Examiner demo</button>
+        </div>
     </div>
 </div>
 </template>
 <script>
-//import router from '@/router'
 import Vue from 'vue';
-//import {loginUser} from '../services/users'
 import {required, minLength, email} from 'vuelidate/lib/validators'
     export default {
         name: 'LoginPage',
@@ -91,6 +73,12 @@ import {required, minLength, email} from 'vuelidate/lib/validators'
             onPasswordInput () {
                 this.isPasswordValid = !this.$v.form.password.$invalid;
             },
+            fillDemo(role) {
+                this.form.email = role === 'examiner' ? 'examiner@demo.com' : 'examinee@demo.com';
+                this.form.password = role === 'examiner' ? 'Examiner@123' : 'Examinee@123';
+                this.isEmailValid = true;
+                this.isPasswordValid = true;
+            },
             async loginUser(){
                 const credentials = {
                     email: this.form.email,
@@ -101,7 +89,6 @@ import {required, minLength, email} from 'vuelidate/lib/validators'
                     this.status = 'LOADING';
                     try{
                     await this.$store.dispatch('login', credentials);
-                    //Vue.$toast.success('Welcome '+user.name);
                     this.status = 'LOADED';
                     if(this.$store.getters.isAuthenticated) {
                         if(this.$store.getters.isExaminer) {
@@ -115,7 +102,6 @@ import {required, minLength, email} from 'vuelidate/lib/validators'
                         Vue.$toast.error('Invalid Username Or Password');
                     }
                 } catch(error){
-                    console.log(error.message);
                     this.status = 'ERROR';
                     if(error.message == '403') {
                         Vue.$toast.error('Invalid Username Or Password');
@@ -153,38 +139,6 @@ import {required, minLength, email} from 'vuelidate/lib/validators'
                     }
                 }
             }
-        },
-        created () {
-            console.log(this.$router);
-            console.log(this.$store);
         }
     }
 </script>
-<style scoped>
-    .m-10{
-        padding-top: 5em;
-        padding-bottom: 12em;
-    }
-    .w-70{
-        height: 70%;
-    }
-    .jc-cent{
-        justify-content: center;
-    }
-    .flex-basis-70{
-        flex-basis: 50%;
-    }
-    .fs-7{
-        font-size: smaller;
-    }
-    @media only screen and (max-width: 1000px){
-        .flex-basis-70{
-            flex-basis: 70%;
-        }
-    }
-    @media only screen and (max-width: 570px){
-        .input-overflow{
-            width: 80%;
-        }
-    }
-</style>

@@ -1,27 +1,40 @@
 <template>
-    <div class="">
-        <div class="text-center">
-            <b-spinner variant="info" label="" v-if="status=='LOADING'"></b-spinner>
+<div class="page">
+    <div class="loading-screen" v-if="status!='LOADED'">
+        <div>
+            <span class="spinner spinner--lg"></span>
+            <span>loading answers…</span>
         </div>
-        <div v-if="status='LOADED'">
-            <ExaminerNavBar />
-            <div v-for="answer in answers" :key="answer._id" class="p-3 m-3 background-color border border-info rounded">
-                <div class="m-2"><strong>Question : </strong>&emsp14;{{answer.question.name}}</div>
-                <div class="m-2">
-                    <strong>Code: </strong>
-                    <div class="bg-white m-2 p-3 border border-info rounded text-code output">
-                        {{answer.answer}}
-                    </div>
+    </div>
+    <div v-else>
+        <ExaminerNavBar />
+        <div class="container container--narrow">
+            <div class="page-head rise">
+                <h1>Candidate Answers</h1>
+                <p>Submitted code and test results, per question.</p>
+            </div>
+
+            <div v-if="answers.length==0" class="glass empty-state rise">
+                <div class="empty-state__icon">🤷</div>
+                <h2>Nothing here</h2>
+                <p>This candidate has no stored answers for this exam.</p>
+            </div>
+
+            <div v-for="(answer, idx) in answers" :key="answer._id"
+                 class="glass card mb-3 rise" :class="`rise-${Math.min(idx+1,4)}`">
+                <h2 class="card__title">{{answer.question.name}}</h2>
+                <div class="score-banner mt-3" style="font-size:0.95rem;padding:10px 14px">
+                    <span>{{answer.testCasesPassed}} / {{answer.question.testCases.input.length}} test cases passed</span>
+                    <div class="progress-track"><i :style="{width: (answer.testCasesPassed / answer.question.testCases.input.length * 100) + '%'}"></i></div>
                 </div>
-                <div><strong>Test Cases Passed : </strong> {{answer.testCasesPassed}} Of {{answer.question.testCases.input.length}}</div>
+                <span class="card__meta">submitted code</span>
+                <div class="code-block mt-2">{{answer.answer}}</div>
             </div>
         </div>
-        
     </div>
+</div>
 </template>
 <script>
-//import router from '@/router';
-//import Vue from 'vue';
 import ExaminerNavBar from './ExaminerNavBar.vue';
 import {getAnswer} from '../services/answers'
 export default {
@@ -39,8 +52,7 @@ export default {
                 const userId = this.$router.currentRoute.params.userId;
                 const response = await getAnswer(examId, userId);
                 this.answers = response.data;
-                
-                console.log(response);
+
                 this.status = "LOADED";
             }
             catch (error) {
@@ -57,10 +69,3 @@ export default {
     }
 }
 </script>
-<style>
-        .text-code {
-            font-family:'Courier New', Courier, monospace;
-            font-size: small;
-            font-weight: lighter;
-        }
-</style>

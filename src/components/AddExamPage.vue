@@ -1,88 +1,95 @@
 <template>
-    <div>
-        <ExaminerNavBar />
-        <div class="background-color pt-4">
-            <ExaminerExamNavBar />
-            <div class="ms-4 me-4 bg-info text-white fs-4 fw-bold p-2 border rounded shadow-lg">
-                Add An Assesment
-            </div>
-            <div class="ms-4 me-4 border rounded shadow-lg">
-                <b-form @submit.prevent="addExamForm" @reset="onReset">
-                    <div class=" border border-info border-bottom-0 bg-white rounded-top shadow">
-                        <div class="add-question-area p-5">
-                            <b-form-group label-cols="4" label-cols-lg="2 " class="fs-6 fw-bold border border-info background-color p-3 mb-3 rounded" label="Exam Name" label-for="input-name">
-                                <b-form-input id="input-name" type="text" v-model="exam.name" class="form-control-input " :state="errors.name" @input="validateName()"></b-form-input>
-                                <div class="invalid-feedback fw-normal">
-                                    Name is Required
-                                </div>
-                            </b-form-group>
-                            <b-form-group label-cols="4" label-cols-lg="3" class="fs-6 fw-bold border border-info background-color p-3 mb-3 rounded"  label="Date" label-for="date">
-                                <b-form-input type="date" id="date" class="form-control-input" v-model="exam.date" :state="errors.date" @input="validateDate()"></b-form-input>
-                                <div class="invalid-feedback fw-normal">
-                                    Date is Required
-                                </div>  
-                            </b-form-group>
-                            <div class="flex jc-space-between">
-                                <b-form-group label-cols="4" label-cols-lg="3" class="fs-6 fw-bold border border-info background-color p-3 mb-3 rounded flex-basis-50 "  label="Start Time" label-for="start-time">
-                                    <b-form-input type="time" id="start-time" class="form-control-input" v-model="exam.startTime" :state="errors.startTime" @input="validateStartTime()"></b-form-input>
-                                    <div class="invalid-feedback fw-normal">
-                                        Start Time is Required
-                                    </div>  
-                                </b-form-group>
-                                <b-form-group label-cols="4" label-cols-lg="3" class="fs-6 fw-bold border border-info background-color p-3 mb-3 rounded flex-basis-50"  label="End Time" label-for="end-time">
-                                    <b-form-input type="time" id="end-time" class="form-control-input" v-model="exam.endTime" :state="errors.endTime.required && errors.endTime.lessStartTime" @input="validateEndTime()"></b-form-input>
-                                    <div class="fs-7 text-danger mt-1 fw-normal" v-if="errors.endTime.required == false">
-                                        End Time is Required
-                                    </div> 
-                                    <div class="fs-7 text-danger mt-1 fw-normal" v-if="errors.endTime.lessStartTime == false">
-                                        End Time Must be greater than start time
-                                    </div> 
-                                </b-form-group>
-                            </div>
-                            <b-form-group label-cols="4" label-cols-lg="3" class="fs-6 fw-bold border border-info background-color p-3 mb-3 rounded flex-basis-50"  label="Examinees" label-for="examinees">
-                                <b-form-select id="examinees" class="form-control-input w-100 p-2 border rounded" v-model="exam.examinees[exam.examinees.length]" :state="errors.examinees" @input="validateExaminees()">
-                                    <b-form-select-option :value="null" class="p-2 border rounded">Select Examinees</b-form-select-option>
-                                    <b-form-select-option :value="examinee._id" v-for="examinee in examinees" :key="examinee._id" class="" :disabled="isExamineeAlreadyAdded(examinee._id)">{{examinee.name}}</b-form-select-option>
-                                </b-form-select>   
-                                <div class="invalid-feedback fw-normal">
-                                    At least one examinee is required
-                                </div>
-                                <div class="fw-normal mt-2 p-2 border rounded border-info bg-white" >
-                                    <strong>Examinees:</strong> &emsp14; {{getNames}}
-                                </div>  
-                            </b-form-group>
-                            <b-form-group label-cols="4" label-cols-lg="3" class="fs-6 fw-bold border border-info background-color p-3 mb-3 rounded flex-basis-50"  label="Questions" label-for="questions">
-                                <b-form-select id="questions" class="form-control-input w-100 p-2 border rounded"  v-model="exam.questions[exam.questions.length]" :state="errors.questions" @input="validateQuestions()">
-                                    <template #first>
-                                        <b-form-select-option :value="null" class="p-2 border rounded">Select Questions</b-form-select-option>
-                                    </template>
-                                    <b-form-select-option :value="question._id" class="p-2 border rounded options" v-for="question in questions" :key="question._id" :disabled="isQuestionAlreadyAdded(question._id)">{{question.name}}</b-form-select-option>
-                                </b-form-select>
-                                <div class="invalid-feedback fw-normal">
-                                    At least one question is required
-                                </div>
-                                <div class="fw-normal mt-2 p-2 border rounded border-info bg-white">
-                                    <strong>Questions:</strong> &emsp14; {{getQuestionNames}}
-                                </div> 
-                            </b-form-group>
-                        </div>
-                    </div>
-                    <div class="border border-info border-top-0 bg-white rounded-bottom pt-3 shadow">
-                        <b-button type="submit" variant="warning" class="ms-3 mb-3">
-                            <b-spinner small v-if="addStatus=='LOADING'" class="me-1 p-1"></b-spinner>
-                            Add Exam</b-button>
-                        <b-button type="reset" variant="warning" class="ms-3 mb-3">Reset</b-button>
-                    </div>
-                </b-form>
-            </div>
+<div class="page">
+    <ExaminerNavBar />
+    <div class="container container--narrow">
+        <div class="page-head rise">
+            <h1>Create an Assessment</h1>
+            <p>Schedule a timed exam, pick the roster and the questions.</p>
         </div>
+
+        <form class="glass card rise rise-1" @submit.prevent="addExamForm" @reset="onReset">
+            <div class="field">
+                <label for="exam-name">Exam name</label>
+                <input id="exam-name" type="text" class="input" placeholder="e.g. Backend Hiring Round 1"
+                    :class="{'is-invalid': errors.name===false, 'is-valid': errors.name===true}"
+                    v-model="exam.name" @input="validateName()">
+                <p class="err" v-if="errors.name===false">Name is required</p>
+            </div>
+
+            <div class="form-grid">
+                <div class="field">
+                    <label for="exam-date">Date</label>
+                    <input id="exam-date" type="date" class="input"
+                        :class="{'is-invalid': errors.date===false, 'is-valid': errors.date===true}"
+                        v-model="exam.date" @input="validateDate()">
+                    <p class="err" v-if="errors.date===false">Date is required</p>
+                </div>
+                <div class="field">
+                    <label for="exam-start">Start time</label>
+                    <input id="exam-start" type="time" class="input"
+                        :class="{'is-invalid': errors.startTime===false, 'is-valid': errors.startTime===true}"
+                        v-model="exam.startTime" @input="validateStartTime()">
+                    <p class="err" v-if="errors.startTime===false">Start time is required</p>
+                </div>
+                <div class="field">
+                    <label for="exam-end">End time</label>
+                    <input id="exam-end" type="time" class="input"
+                        :class="{'is-invalid': errors.endTime.required===false || errors.endTime.lessStartTime===false,
+                                 'is-valid': errors.endTime.required===true && errors.endTime.lessStartTime===true}"
+                        v-model="exam.endTime" @input="validateEndTime()">
+                    <p class="err" v-if="errors.endTime.required === false">End time is required</p>
+                    <p class="err" v-if="errors.endTime.lessStartTime === false">End time must be after start time</p>
+                </div>
+            </div>
+
+            <div class="field">
+                <label for="exam-examinees">Examinees</label>
+                <select id="exam-examinees" class="select"
+                    :class="{'is-invalid': errors.examinees===false, 'is-valid': errors.examinees===true}"
+                    @change="onExamineeSelect">
+                    <option value="">＋ Add an examinee…</option>
+                    <option v-for="examinee in examinees" :key="examinee._id" :value="examinee._id"
+                        :disabled="isExamineeAlreadyAdded(examinee._id)">{{examinee.name}}</option>
+                </select>
+                <p class="err" v-if="errors.examinees===false">At least one examinee is required</p>
+                <div class="flex gap-2 flex-wrap mt-2" v-if="exam.examinees.length">
+                    <button type="button" class="chip chip--btn" v-for="(id, i) in exam.examinees" :key="id"
+                        @click="removeExaminee(i)" title="Remove">👤 {{nameOf(id)}} ✕</button>
+                </div>
+            </div>
+
+            <div class="field">
+                <label for="exam-questions">Questions</label>
+                <select id="exam-questions" class="select"
+                    :class="{'is-invalid': errors.questions===false, 'is-valid': errors.questions===true}"
+                    @change="onQuestionSelect">
+                    <option value="">＋ Add a question…</option>
+                    <option v-for="question in questions" :key="question._id" :value="question._id"
+                        :disabled="isQuestionAlreadyAdded(question._id)">{{question.name}}</option>
+                </select>
+                <p class="err" v-if="errors.questions===false">At least one question is required</p>
+                <div class="flex gap-2 flex-wrap mt-2" v-if="exam.questions.length">
+                    <button type="button" class="chip chip--btn" v-for="(id, i) in exam.questions" :key="id"
+                        @click="removeQuestion(i)" title="Remove"
+                        style="color:var(--accent-2);border-color:rgba(167,139,250,0.3);background:rgba(167,139,250,0.07)">⌘ {{questionNameOf(id)}} ✕</button>
+                </div>
+            </div>
+
+            <div class="flex gap-2 mt-4">
+                <button type="submit" class="btn btn--primary" :disabled="addStatus=='LOADING'">
+                    <span class="spinner spinner--dark" v-if="addStatus=='LOADING'"></span>
+                    <span v-else>Create Exam</span>
+                </button>
+                <button type="reset" class="btn btn--ghost">Reset</button>
+            </div>
+        </form>
     </div>
+</div>
 </template>
 <script>
 import {addExam} from '../services/assesments';
 import {required} from 'vuelidate/lib/validators';
 import ExaminerNavBar from './ExaminerNavBar.vue';
-import ExaminerExamNavBar from './NavBars/ExaminerExamNavBar.vue';
 import {getAllExaminees} from '../services/users';
 import {getAllQuestions} from '../services/questions';
 import Vue from 'vue';
@@ -107,40 +114,44 @@ export default {
             },
             examinees: [],
             questions: [],
-            toDisplayExaminee: []
-        }
-    },
-    computed: {
-        getNames() {
-            let names = ``;
-            for(let i=0;i<this.exam.examinees.length;i++) {
-                for(let j=0;j<this.examinees.length;j++) {
-                    if(this.exam.examinees[i]==this.examinees[j]._id) {
-                        names += ` ${this.examinees[j].name}, `
-                    }
-                }
-            }
-            return names;
-        },
-        getQuestionNames() {
-            let names = ``;
-            for(let i=0;i<this.exam.questions.length;i++) {
-                for(let j=0;j<this.questions.length;j++) {
-                    if(this.exam.questions[i]==this.questions[j]._id) {
-                        names += ` ${this.questions[j].name}, `
-                    }
-                }
-            }
-            return names;
         }
     },
     methods: {
+        nameOf(id) {
+            const found = this.examinees.find(e => e._id == id);
+            return found ? found.name : id;
+        },
+        questionNameOf(id) {
+            const found = this.questions.find(q => q._id == id);
+            return found ? found.name : id;
+        },
+        onExamineeSelect(e) {
+            if (e.target.value) {
+                this.exam.examinees.push(e.target.value);
+                e.target.value = '';
+                this.validateExaminees();
+            }
+        },
+        onQuestionSelect(e) {
+            if (e.target.value) {
+                this.exam.questions.push(e.target.value);
+                e.target.value = '';
+                this.validateQuestions();
+            }
+        },
+        removeExaminee(i) {
+            this.exam.examinees.splice(i, 1);
+            this.validateExaminees();
+        },
+        removeQuestion(i) {
+            this.exam.questions.splice(i, 1);
+            this.validateQuestions();
+        },
         async getAllExaminees() {
             this.status='LOADING';
             try {
                 const response = await getAllExaminees();
                 this.examinees = response.data;
-                console.log(this.examinees);
                 this.status = "LOADED";
             }
             catch (error) {
@@ -153,7 +164,6 @@ export default {
             try {
                 const response = await getAllQuestions();
                 this.questions = response.data;
-                console.log(this.questions);
                 this.status = "LOADED";
             }
             catch (error) {
@@ -163,13 +173,11 @@ export default {
         },
         async addExamForm(){
             this.$v.$touch();
-            console.log(this.exam);
             if(this.validateExam()) {
                 const dateArray = this.exam.date.split("-");
                 const startTimeArray = this.exam.startTime.split(":");
                 const endTimeArray = this.exam.endTime.split(":")
-            //console.log(data);
-            
+
                 const data = {
                     name: this.exam.name,
                     date: {
@@ -188,41 +196,35 @@ export default {
                     examinees: this.exam.examinees,
                     questions: this.exam.questions
                 }
-                console.log(data);
                 try{
                     this.addStatus = 'LOADING'
                     const response = await addExam(data);
-                    console.log(response);
                     Vue.$toast.success('Exam - '+response.data.name +' Added Successfully');
+                    this.exam = { name: '', date: '', startTime: '', endTime: '', examinees: [], questions: [] };
                     this.onReset();
-                    
+
                 } catch(error){
-                    console.log(error.message);
                     Vue.$toast.error(error.message);
-                    //this.setExamToEmptyString();
                 }
                 this.addStatus = 'LOADED';
             }
             else {
                 Vue.$toast.error('Please Enter Valid Exam Credentials');
                 this.status = 'INVALID'
-                //this.setExamToEmptyString();
             }
-        }, 
+        },
         validateExam() {
-            
-            this.validateName(); 
+
+            this.validateName();
             this.validateDate();
             this.validateStartTime();
-            this.validateEndTime(); 
+            this.validateEndTime();
             this.validateExaminees();
             this.validateQuestions();
-            //console.log(this.exam);
-            console.log(this.errors);
-            if (this.errors.name && 
-                    this.errors.date && 
-                        this.errors.startTime && 
-                            this.errors.endTime.required && this.errors.endTime.lessStartTime && 
+            if (this.errors.name &&
+                    this.errors.date &&
+                        this.errors.startTime &&
+                            this.errors.endTime.required && this.errors.endTime.lessStartTime &&
                                 this.errors.examinees &&
                                     this.errors.questions)
             return true;
@@ -238,7 +240,6 @@ export default {
                 ...this.errors,
                 name : nameError
             }
-            console.log(this.errors);
         },
         validateDate() {
             let dateError = null;
@@ -250,7 +251,6 @@ export default {
                 ...this.errors,
                 date : dateError
             }
-            console.log(this.errors);
         },
         validateStartTime() {
             let startTime = null;
@@ -266,7 +266,7 @@ export default {
             if (this.validEndTime()) {
                 lessStartTime = true;
             }
-            else 
+            else
             lessStartTime = false;
             this.errors = {
                 ...this.errors,
@@ -275,8 +275,6 @@ export default {
                     lessStartTime
                 }
             }
-            console.log(this.errors);
-            console.log(this.errors);
         },
          validateEndTime() {
             let required = null;
@@ -295,7 +293,7 @@ export default {
             if (this.validEndTime()) {
                 lessStartTime = true;
             }
-            else 
+            else
             lessStartTime = false;
             this.errors = {
                 ...this.errors,
@@ -304,7 +302,6 @@ export default {
                     lessStartTime
                 }
             }
-            console.log(this.errors);
         },
         validEndTime() {
             if (this.exam.startTime == '')
@@ -335,7 +332,6 @@ export default {
                 ...this.errors,
                 examinees
             }
-            console.log(this.errors);
         },
         validateQuestions() {
             let questions = null;
@@ -347,7 +343,6 @@ export default {
                 ...this.errors,
                 questions
             }
-            console.log(this.errors);
         },
         setErrorsToNull() {
             this.errors = {
@@ -404,8 +399,7 @@ export default {
         }
     },
     components: {
-        ExaminerNavBar,
-        ExaminerExamNavBar
+        ExaminerNavBar
         },
     created () {
         this.getAllExaminees();
@@ -414,11 +408,9 @@ export default {
 }
 </script>
 <style>
-    .add-question-area{
-        overflow: auto;
-        width: auto,
-    }
-    .flex-basis-70{
-        flex-basis: 80%;
-    }
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 0 16px;
+}
 </style>
