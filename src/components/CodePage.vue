@@ -407,13 +407,13 @@ export default {
 .editor-toolbar {
     display: flex; align-items: center; gap: 7px;
     padding: 12px 16px;
-    border-bottom: 1.5px solid var(--ink);
-    background: #f4ecdd;
+    border-bottom: 1px solid var(--border);
+    background: #f8fafc;
 }
 .editor-dot { width: 11px; height: 11px; border-radius: 50%; display: inline-block; opacity: 0.85; }
 .theme-dot {
     width: 20px; height: 20px; border-radius: 50%;
-    border: 1.5px solid var(--ink);
+    border: 1px solid var(--border-strong);
     cursor: pointer;
     transition: transform 0.15s ease;
 }
@@ -427,8 +427,8 @@ export default {
 .editor-actions {
     display: flex; gap: 12px; justify-content: flex-end;
     padding: 14px 16px;
-    border-top: 1.5px solid var(--ink);
-    background: #f4ecdd;
+    border-top: 1px solid var(--border);
+    background: #f8fafc;
 }
 .results-panel { grid-column: 1 / -1; }
 @media (max-width: 1020px) {
