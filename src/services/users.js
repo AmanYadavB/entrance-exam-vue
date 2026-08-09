@@ -6,7 +6,7 @@ const baseUrl = process.env.VUE_APP_API_URL;
 
 export const registerUser = async(credentials) =>{
     try{
-        const response = await axios.post(`${baseUrl}/api/auth/register`,credentials);
+        const response = await axios.post(`${baseUrl}/auth/register`,credentials);
         const data = response.data;
         console.log(data);
         return data;
@@ -21,7 +21,7 @@ export const registerUser = async(credentials) =>{
 }
 
 export const getAllExaminees = async() =>{
-    const response = await axios.get(`${baseUrl}/api/auth/examinees`,
+    const response = await axios.get(`${baseUrl}/auth/examinees`,
     {
         headers: {
             'Authorization': store.state.auth.token
@@ -38,7 +38,7 @@ export const getAllExaminees = async() =>{
 
 export const loginUser = async(credentials) =>{
     try{
-        const response = await axios.post(`${baseUrl}/api/auth/login`,credentials);
+        const response = await axios.post(`${baseUrl}/auth/login`,credentials);
         const data = response.data;
         //console.log(data);
         return data;

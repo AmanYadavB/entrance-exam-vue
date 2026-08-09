@@ -1,0 +1,8 @@
+name = "entrance-exam"
+pages_build_output_dir = "dist"
+compatibility_date = "2026-08-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "entrance-exam-db"
+database_id = "6bc3dfe7-3340-4e7f-8fa0-e3ff4ba906c0"
