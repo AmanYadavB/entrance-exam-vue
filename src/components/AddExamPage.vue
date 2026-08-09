@@ -69,9 +69,8 @@
                 </select>
                 <p class="err" v-if="errors.questions===false">At least one question is required</p>
                 <div class="flex gap-2 flex-wrap mt-2" v-if="exam.questions.length">
-                    <button type="button" class="chip chip--btn" v-for="(id, i) in exam.questions" :key="id"
-                        @click="removeQuestion(i)" title="Remove"
-                        style="color:var(--accent-2);border-color:rgba(167,139,250,0.3);background:rgba(167,139,250,0.07)">⌘ {{questionNameOf(id)}} ✕</button>
+                    <button type="button" class="chip chip--alt chip--btn" v-for="(id, i) in exam.questions" :key="id"
+                        @click="removeQuestion(i)" title="Remove">⌘ {{questionNameOf(id)}} ✕</button>
                 </div>
             </div>
 

@@ -114,13 +114,13 @@
                     <div v-if="outputStatus == 'Runtime Error'">
                         <div class="result-card result-card--fail">
                             <div class="result-card__head">✗ Runtime Error</div>
-                            <div class="result-card__body"><div class="code-block" style="color:#fca5a5">{{output || 'Your code crashed while running the test cases.'}}</div></div>
+                            <div class="result-card__body"><div class="code-block code-block--error">{{output || 'Your code crashed while running the test cases.'}}</div></div>
                         </div>
                     </div>
                     <div v-else-if="outputStatus == 'Compilation Error'">
                         <div class="result-card result-card--fail">
                             <div class="result-card__head">✗ Compilation Error</div>
-                            <div class="result-card__body"><div class="code-block" style="color:#fca5a5">{{output}}</div></div>
+                            <div class="result-card__body"><div class="code-block code-block--error">{{output}}</div></div>
                         </div>
                     </div>
                     <div v-else-if="outputStatus=='success'">
@@ -349,7 +349,7 @@ export default {
         },
         setEditor() {
             editor = ace.edit("editor");
-            editor.setTheme('ace/theme/monokai')
+            editor.setTheme('ace/theme/dreamweaver')
             editor.getSession().setMode(`ace/mode/java`);
             editor.setOptions({
                 fontSize: "14px",
@@ -407,17 +407,17 @@ export default {
 .editor-toolbar {
     display: flex; align-items: center; gap: 7px;
     padding: 12px 16px;
-    border-bottom: 1px solid var(--border);
-    background: rgba(2, 6, 23, 0.4);
+    border-bottom: 1.5px solid var(--ink);
+    background: #f4ecdd;
 }
 .editor-dot { width: 11px; height: 11px; border-radius: 50%; display: inline-block; opacity: 0.85; }
 .theme-dot {
     width: 20px; height: 20px; border-radius: 50%;
-    border: 1px solid var(--border);
+    border: 1.5px solid var(--ink);
     cursor: pointer;
-    transition: transform 0.15s ease, border-color 0.2s ease;
+    transition: transform 0.15s ease;
 }
-.theme-dot:hover { transform: scale(1.15); border-color: var(--border-bright); }
+.theme-dot:hover { transform: scale(1.15); }
 .theme-dot--light { background: #f8fafc; }
 .theme-dot--dark { background: #1e1f1c; }
 #editor {
@@ -427,8 +427,8 @@ export default {
 .editor-actions {
     display: flex; gap: 12px; justify-content: flex-end;
     padding: 14px 16px;
-    border-top: 1px solid var(--border);
-    background: rgba(2, 6, 23, 0.4);
+    border-top: 1.5px solid var(--ink);
+    background: #f4ecdd;
 }
 .results-panel { grid-column: 1 / -1; }
 @media (max-width: 1020px) {

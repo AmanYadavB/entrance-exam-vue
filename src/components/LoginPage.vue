@@ -44,8 +44,8 @@
 
         <div class="demo-creds">
             <p>Try a demo account</p>
-            <button class="chip chip--btn" type="button" @click="fillDemo('examinee')" style="color:var(--accent)">▸ Examinee demo</button>
-            <button class="chip chip--btn" type="button" @click="fillDemo('examiner')" style="color:var(--accent-2);border-color:rgba(167,139,250,0.35);background:rgba(167,139,250,0.08)">▸ Examiner demo</button>
+            <button class="chip chip--btn" type="button" @click="fillDemo('examinee')">▸ Examinee demo</button>
+            <button class="chip chip--alt chip--btn" type="button" @click="fillDemo('examiner')">▸ Examiner demo</button>
         </div>
     </div>
 </div>

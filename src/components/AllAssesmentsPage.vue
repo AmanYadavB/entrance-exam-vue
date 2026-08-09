@@ -42,7 +42,7 @@
                     <div class="mt-3">
                         <span class="card__meta">questions</span>
                         <div class="flex gap-2 flex-wrap mt-2">
-                            <span class="chip" style="color:var(--accent-2);border-color:rgba(167,139,250,0.3);background:rgba(167,139,250,0.07)"
+                            <span class="chip chip--alt"
                                   v-for="question in assesment.questions" :key="question._id">⌘ {{question.name}}</span>
                             <span class="text-dim" v-if="!assesment.questions.length" style="font-size:0.85rem">none</span>
                         </div>
